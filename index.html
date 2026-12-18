@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ideal Mount Litera Zee School | Interactive Campus Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Sky/Cerulean Light Blue Primary Palette (from star emblem)
+                        navy: {
+                            50: '#EEF7FC',
+                            100: '#DDF0FA',
+                            200: '#BAE0F5',
+                            300: '#8ECEF0',
+                            400: '#63B8E8',
+                            500: '#4FA8DE',
+                            600: '#3B96CE',
+                            700: '#2779AF',
+                            800: '#1D5A85',
+                            900: '#163E5C',
+                            950: '#0F293D',
+                        },
+                        // Rich Midnight Obsidian Slate Secondary Surfaces (Low-glare dark mode)
+                    obsidian: {
+                        950: '#070D17',
+                        900: '#0E192B',
+                        800: '#16253E',
+                        700: '#213554',
+                    },
+                    // Warm Champagne Gold Accents
+                    champagne: {
+                            100: '#FEF8E7',
+                            200: '#FDECC4',
+                            300: '#F9D88B',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59224',
+                        },
+                        alabaster: '#0B111E',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth View Transition & Custom Scrollbar Containment */
+        @keyframes viewEnter {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .view-panel {
+            animation: viewEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Subtle refined scrollbar for internal containers */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(17, 25, 39, 0.6);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(79, 168, 222, 0.45);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 184, 232, 0.85);
+        }
+        /* Distinct Diagonal Top-Left to Bottom-Right Dark Blue Gradients */
+        .bg-deep-blue-canvas {
+            background-color: #091426;
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(4, 8, 17, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 100% 100%, rgba(79, 168, 222, 0.28) 0%, transparent 55%),
+                linear-gradient(135deg, #040811 0%, #091426 30%, #122847 68%, #1E436E 100%);
+            background-attachment: fixed;
+        }
+        .bg-deep-blue-panel {
+            background: linear-gradient(135deg, rgba(8, 16, 30, 0.84) 0%, rgba(16, 35, 62, 0.80) 55%, rgba(26, 56, 94, 0.78) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .bg-deep-blue-card {
+            background: linear-gradient(135deg, rgba(13, 26, 46, 0.88) 0%, rgba(22, 46, 80, 0.84) 55%, rgba(33, 69, 114, 0.82) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .bg-deep-blue-bar {
+            background: linear-gradient(135deg, rgba(5, 10, 20, 0.92) 0%, rgba(12, 26, 48, 0.90) 55%, rgba(22, 48, 84, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-100 bg-deep-blue-canvas antialiased selection:bg-navy-500 selection:text-white min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
+
+    <!-- Top Prestige Ribbon -->
+    <div class="bg-gradient-to-r from-navy-600 via-navy-500 to-navy-600 text-white text-xs py-2 px-4 border-b border-navy-300/30 shrink-0 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2.5 truncate">
+                <span class="w-2 h-2 rounded-full bg-champagne-200 animate-pulse shrink-0"></span>
+                <span class="tracking-wide font-semibold truncate">CBSE Affiliated &bull; Kalapatti, Coimbatore &bull; Zee Learn Limited Network</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-3 text-white/95 font-medium shrink-0">
+                <a href="tel:+919159099000" class="hover:text-champagne-200 transition font-semibold">+91 91590 99000</a>
+                <span>&bull;</span>
+                <span>Kindergarten to Secondary CBSE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky App Header & View Switcher -->
+    <header class="bg-deep-blue-bar border-b border-navy-500/30 shadow-md shrink-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-4">
+                <!-- School Crest & Title -->
+                <button onclick="switchView('overview')" class="flex items-center gap-3 group text-left cursor-pointer shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-navy-500 to-navy-700 flex items-center justify-center shadow-sm border border-navy-300/50 group-hover:border-champagne-400 transition shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M24 4L8 10V22C8 33.1 14.8 43.3 24 46C33.2 43.3 40 33.1 40 22V10L24 4Z" fill="#0B111E" stroke="#63B8E8" stroke-width="2.2"/>
+                            <path d="M15 26C17.5 24.5 21 24.8 24 26.5C27 24.8 30.5 24.5 33 26V34C30.5 32.5 27 32.8 24 34.5C21 32.8 17.5 32.5 15 34V26Z" fill="#F8FAFC"/>
+                            <path d="M24 26.5V34.5" stroke="#4FA8DE" stroke-width="1.5"/>
+                            <path d="M24 10.5C24 10.5 27.5 14 27.5 17C27.5 18.9 25.9 20.5 24 20.5C22.1 20.5 20.5 18.9 20.5 17C20.5 14 24 10.5 24 10.5Z" fill="#E5C158"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif font-bold text-lg sm:text-xl text-white leading-none tracking-tight">
+                            The Ideal Mount Litera
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-navy-400 mt-1">
+                            Zee School &bull; Coimbatore
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Desktop Interactive View Tabs -->
+                <nav aria-label="Primary Interactive Views" class="hidden lg:flex items-center bg-obsidian-800 p-1.5 rounded-2xl border border-navy-500/25 gap-1">
+                    <button onclick="switchView('overview')" id="nav-tab-overview" class="app-nav-tab px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-2 bg-navy-500 text-obsidian-950 shadow-sm">
+                        <i data-lucide="compass" class="w-3.5 h-3.5 text-obsidian-950"></i>
+                        <span>Overview &amp; Welcome</span>
+                    </button>
+                    <button onclick="switchView('academics')" id="nav-tab-academics" class="app-nav-tab px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-2 text-slate-200 hover:bg-obsidian-700">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-navy-400"></i>
+                        <span>Academic Explorer</span>
+                    </button>
+                    <button onclick="switchView('campus')" id="nav-tab-campus" class="app-nav-tab px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-2 text-slate-200 hover:bg-obsidian-700">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-navy-400"></i>
+                        <span>Campus &amp; Community</span>
+                    </button>
+                    <button onclick="switchView('events')" id="nav-tab-events" class="app-nav-tab px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-2 text-slate-200 hover:bg-obsidian-700">
+                        <i data-lucide="images" class="w-3.5 h-3.5 text-navy-400"></i>
+                        <span>Events Gallery</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile View Switcher Trigger -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <span id="mobile-active-label" class="text-xs font-bold text-navy-300 bg-obsidian-800 border border-navy-500/30 px-3 py-1.5 rounded-xl">
+                        Overview
+                    </span>
+                    <button id="mobile-menu-btn" aria-label="Toggle View Menu" class="p-2.5 rounded-xl text-slate-100 bg-obsidian-800 border border-navy-500/30 hover:border-navy-400 transition cursor-pointer">
+                        <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+                        <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer View Selector -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-900 border-t border-navy-500/25 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <button onclick="switchView('overview')" class="mobile-view-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-100 hover:bg-obsidian-800 flex items-center justify-between">
+                <span>1. Overview &amp; Welcome</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-navy-400"></i>
+            </button>
+            <button onclick="switchView('academics')" class="mobile-view-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-100 hover:bg-obsidian-800 flex items-center justify-between">
+                <span>2. Academic Explorer</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-navy-400"></i>
+            </button>
+            <button onclick="switchView('campus')" class="mobile-view-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-100 hover:bg-obsidian-800 flex items-center justify-between">
+                <span>3. Campus &amp; Community</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-navy-400"></i>
+            </button>
+            <button onclick="switchView('events')" class="mobile-view-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-100 hover:bg-obsidian-800 flex items-center justify-between">
+                <span>4. Events Gallery</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-navy-400"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE WORKSPACE -->
+    <main class="flex-1 lg:overflow-y-auto custom-scroll relative">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: OVERVIEW & WELCOME                                -->
+        <!-- ========================================================= -->
+        <section id="view-overview" class="view-panel max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                
+                <!-- Left Column: Editorial Identity & Interactive Pillar Explorer -->
+                <div class="lg:col-span-7 bg-gradient-to-br from-navy-600 via-navy-500 to-navy-700 text-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-navy-300/40 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-obsidian-950/35 blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/35 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-widest">
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-champagne-300"></i>
+                            <span>Essel Group &bull; Zee Learn Limited (Since 1994)</span>
+                        </div>
+
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.12] tracking-tight text-white">
+                            Nurturing Young Minds, <span class="text-champagne-200 italic">Shaping Bright Futures</span>
+                        </h1>
+
+                        <p class="text-white/95 text-sm sm:text-base leading-relaxed font-normal">
+                            Located in <strong class="text-white font-bold">Kalapatti, Coimbatore</strong>, The Ideal Mount Litera Zee School pairs CBSE academic rigor with STEAM innovation, multilingual discovery, and a safe, homelike sanctuary.
+                        </p>
+
+                        <!-- Interactive Pillar Selector -->
+                        <div class="pt-2 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-200">Interactive School Pillars (Click to Inspect)</span>
+                            </div>
+                            <div id="pillar-pills" class="flex flex-wrap gap-2">
+                                <!-- Rendered by JS -->
+                            </div>
+                            <div id="pillar-detail-card" class="bg-obsidian-900/95 backdrop-blur-md text-slate-100 border border-navy-300/35 rounded-2xl p-4 sm:p-5 shadow-lg transition-all">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Interactive Action Strip -->
+                    <div class="relative z-10 pt-6 mt-6 border-t border-white/25 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="switchView('academics')" class="px-5 py-3 bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 font-bold text-xs sm:text-sm rounded-xl shadow-md transition inline-flex items-center gap-2 cursor-pointer">
+                                <span>Launch Academic Explorer</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="switchView('campus-contact-footer')" class="px-5 py-3 bg-obsidian-950/75 hover:bg-obsidian-950 text-white border border-white/25 font-bold text-xs sm:text-sm rounded-xl shadow-sm transition inline-flex items-center gap-2 cursor-pointer">
+                                <span>Plan Campus Visit</span>
+                            </button>
+                        </div>
+                        <span class="text-xs text-white/95 font-semibold">CBSE &bull; KG to Higher Classes</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Guiding Maxims -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    
+                    <!-- Guiding Maxims (all stacked) -->
+                    <div class="bg-deep-blue-panel rounded-3xl p-6 border border-navy-500/25 shadow-lg flex-1 flex flex-col gap-4">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-navy-400">Our Guiding Maxims</span>
+                        <div id="maxim-stack" class="flex flex-col gap-3 flex-1 justify-between">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: ACADEMIC EXPLORER (2D STAGE x LENS MATRIX)        -->
+        <!-- ========================================================= -->
+        <section id="view-academics" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div class="bg-deep-blue-panel rounded-3xl p-6 sm:p-8 border border-navy-500/25 shadow-lg space-y-6">
+                
+                <!-- Top Control Bar: Stage Selector + Lens Toggle -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-obsidian-700">
+                    <div>
+                        <span class="text-navy-400 font-bold text-xs uppercase tracking-[0.2em]">Interactive Curriculum Matrix</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-0.5">
+                            Explore Stages &amp; Learning Lenses
+                        </h2>
+                    </div>
+
+                    <!-- Lens Toggle Switcher -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-obsidian-800 p-1.5 rounded-2xl border border-navy-500/25 self-start lg:self-auto" role="group" aria-label="Curriculum Lens">
+                        <button onclick="selectAcademicLens('curriculum')" id="lens-btn-curriculum" class="acad-lens-btn px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer bg-champagne-400 text-obsidian-950 shadow-sm">
+                            Core Curriculum
+                        </button>
+                        <button onclick="selectAcademicLens('steam')" id="lens-btn-steam" class="acad-lens-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer text-slate-200 hover:bg-obsidian-700">
+                            STEAM Education
+                        </button>
+                        <button onclick="selectAcademicLens('cocurricular')" id="lens-btn-cocurricular" class="acad-lens-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer text-slate-200 hover:bg-obsidian-700">
+                            Co-Curriculars
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stage Selector Tabs -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" role="tablist" aria-label="Academic Stages">
+                    <button onclick="selectAcademicStage('kindergarten')" id="acad-tab-kindergarten" class="acad-tab p-3.5 rounded-2xl text-left transition cursor-pointer bg-navy-500 text-obsidian-950 border border-navy-400 shadow-sm">
+                        <span class="block text-[10px] uppercase tracking-wider text-obsidian-900 font-bold">Stage 01</span>
+                        <span class="font-serif font-bold text-lg block mt-0.5">Kindergarten</span>
+                    </button>
+                    <button onclick="selectAcademicStage('primary')" id="acad-tab-primary" class="acad-tab p-3.5 rounded-2xl text-left transition cursor-pointer bg-obsidian-800 text-slate-100 border border-navy-500/25 hover:border-navy-400">
+                        <span class="block text-[10px] uppercase tracking-wider text-navy-400 font-bold">Stage 02</span>
+                        <span class="font-serif font-bold text-lg block mt-0.5">Primary School</span>
+                    </button>
+                    <button onclick="selectAcademicStage('middle')" id="acad-tab-middle" class="acad-tab p-3.5 rounded-2xl text-left transition cursor-pointer bg-obsidian-800 text-slate-100 border border-navy-500/25 hover:border-navy-400">
+                        <span class="block text-[10px] uppercase tracking-wider text-navy-400 font-bold">Stage 03</span>
+                        <span class="font-serif font-bold text-lg block mt-0.5">Middle School</span>
+                    </button>
+                    <button onclick="selectAcademicStage('secondary')" id="acad-tab-secondary" class="acad-tab p-3.5 rounded-2xl text-left transition cursor-pointer bg-obsidian-800 text-slate-100 border border-navy-500/25 hover:border-navy-400">
+                        <span class="block text-[10px] uppercase tracking-wider text-navy-400 font-bold">Stage 04</span>
+                        <span class="font-serif font-bold text-lg block mt-0.5">Secondary (CBSE)</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Academic Stage + Lens Content Panel -->
+                <div id="academic-stage-panel" class="bg-deep-blue-card rounded-3xl p-6 sm:p-8 border border-navy-500/25">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: CAMPUS & COMMUNITY (INTERACTIVE ZONE + CAROUSEL)  -->
+        <!-- ========================================================= -->
+        <section id="view-campus" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                
+                <!-- Left 7 Cols: Interactive Campus Zone Switcher -->
+                <div class="lg:col-span-7 bg-deep-blue-panel rounded-3xl p-6 sm:p-8 border border-navy-500/25 shadow-lg flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-navy-400 font-bold text-xs uppercase tracking-[0.2em]">Kalapatti Campus Explorer</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">
+                            Select a Campus Zone to Inspect
+                        </h2>
+
+                        <!-- Zone Selector Pills -->
+                        <div id="campus-zone-tabs" class="flex flex-wrap gap-2 mt-4">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Zone Spotlight -->
+                    <div id="campus-zone-spotlight" class="bg-deep-blue-card rounded-2xl p-5 sm:p-6 border border-navy-500/25">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Parent Testimonials Carousel + Toppers/Alumni Spotlight -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    
+                    <!-- Interactive Parent Testimonials Carousel -->
+                    <div class="bg-gradient-to-br from-navy-600 to-navy-800 text-white rounded-3xl p-6 sm:p-8 border border-navy-300/40 shadow-xl flex-1 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-200">Parent Voices</span>
+                                <h3 class="font-serif text-2xl font-bold text-white mt-0.5">Voices of Trust</h3>
+                            </div>
+                            <span id="testimonial-counter" class="px-3 py-1 rounded-full bg-obsidian-950/35 border border-white/25 text-white text-xs font-bold">
+                                1 of 3
+                            </span>
+                        </div>
+
+                        <div id="testimonial-stage" class="my-5 p-5 rounded-2xl bg-obsidian-950/45 backdrop-blur-sm border border-white/20 space-y-4">
+                            <!-- Rendered by JS -->
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-white/20">
+                            <div id="testimonial-dots" class="flex items-center gap-2">
+                                <!-- Rendered by JS -->
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="stepTestimonial(-1)" aria-label="Previous Parent Testimonial" class="p-2.5 rounded-xl bg-obsidian-950/45 hover:bg-obsidian-950/70 text-white border border-white/25 transition cursor-pointer">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="stepTestimonial(1)" aria-label="Next Parent Testimonial" class="px-4 py-2 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                    <span>Next Story</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Zone, Toppers & Alumni Quick Card -->
+                    <div class="bg-deep-blue-panel rounded-3xl p-6 border border-navy-500/25 shadow-lg space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-[0.18em] text-navy-400">Community Milestones</span>
+                            <i data-lucide="trophy" class="w-4 h-4 text-champagne-400"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-white">Students Zone, Toppers &amp; Alumni</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Our collaborative Students Zone empowers learners to exchange ideas, lead projects, and build confidence—celebrating academic toppers and an inspiring alumni network.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: EVENTS GALLERY (FILTERABLE + LIGHTBOX MODAL)      -->
+        <!-- ========================================================= -->
+        <section id="view-events" class="view-panel hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div class="bg-deep-blue-panel rounded-3xl p-6 sm:p-8 border border-navy-500/25 shadow-lg space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-obsidian-700">
+                    <div>
+                        <span class="text-navy-400 font-bold text-xs uppercase tracking-[0.2em]">School Photo Archive</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-0.5">
+                            Past Events &amp; Milestones Gallery
+                        </h2>
+                    </div>
+
+                    <!-- Category Filter Pills with Live Counts -->
+                    <div class="w-full">
+                        <div role="tablist" aria-label="Photo albums" class="flex flex-wrap items-center gap-2 pb-3">
+                            <button type="button" role="tab" aria-selected="true" onclick="filterEvents('All')" id="ev-filter-All" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-semibold transition cursor-pointer bg-navy-500 text-obsidian-950 ring-1 ring-navy-300 shadow-sm">All Photos</button>
+                            <button type="button" role="tab" aria-selected="false" onclick="filterEvents('Learning')" id="ev-filter-Learning" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium transition cursor-pointer bg-obsidian-800 text-slate-200 ring-1 ring-navy-500/25 hover:ring-navy-400 hover:text-white">Learning & Academics</button>
+                            <button type="button" role="tab" aria-selected="false" onclick="filterEvents('Campus')" id="ev-filter-Campus" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium transition cursor-pointer bg-obsidian-800 text-slate-200 ring-1 ring-navy-500/25 hover:ring-navy-400 hover:text-white">Campus & Facilities</button>
+                            <button type="button" role="tab" aria-selected="false" onclick="filterEvents('Sports')" id="ev-filter-Sports" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium transition cursor-pointer bg-obsidian-800 text-slate-200 ring-1 ring-navy-500/25 hover:ring-navy-400 hover:text-white">Sports & Outdoor Life</button>
+                            <button type="button" role="tab" aria-selected="false" onclick="filterEvents('Achievements')" id="ev-filter-Achievements" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium transition cursor-pointer bg-obsidian-800 text-slate-200 ring-1 ring-navy-500/25 hover:ring-navy-400 hover:text-white">Student Achievements</button>
+                            <button type="button" role="tab" aria-selected="false" onclick="filterEvents('Arts & Culture')" id="ev-filter-Arts-and-Culture" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium transition cursor-pointer bg-obsidian-800 text-slate-200 ring-1 ring-navy-500/25 hover:ring-navy-400 hover:text-white">Arts & Culture</button>
+                            <button type="button" role="tab" aria-selected="false" onclick="filterEvents('Events')" id="ev-filter-Events" class="ev-filter inline-flex items-center rounded-full px-4 py-2.5 text-sm font-medium transition cursor-pointer bg-obsidian-800 text-slate-200 ring-1 ring-navy-500/25 hover:ring-navy-400 hover:text-white">School Events</button>
+                        </div>
+                        <div class="pt-3 pb-3 flex items-center justify-between gap-3">
+                            <h3 id="gallery-category-title" class="font-serif text-xl sm:text-2xl text-linen">All Photos</h3>
+                            <span id="gallery-photo-count" class="text-xs text-slate-400 whitespace-nowrap">94 photos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Event Cards Grid -->
+                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PERSISTENT OFFICIAL CAMPUS CONTACT FOOTER -->
+        <!-- ========================================================= -->
+        <section id="campus-contact-footer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+            <div class="grid grid-cols-1 max-w-2xl mx-auto gap-6 lg:gap-8 items-stretch">
+                <!-- Official Campus Contact & Quick Connect Card -->
+                <div class="bg-gradient-to-br from-navy-600 via-navy-500 to-navy-700 text-white rounded-3xl p-6 sm:p-8 border border-navy-300/40 shadow-xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="inline-block text-champagne-200 font-bold text-xs uppercase tracking-[0.2em]">Official Campus Desk</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
+                            The Ideal Mount Litera Zee School
+                        </h3>
+                        <p class="text-xs sm:text-sm text-white/95 leading-relaxed">
+                            Reach out directly to our Kalapatti campus office for admissions guidance, CBSE curriculum counseling, and Coimbatore school bus routes.
+                        </p>
+
+                        <div class="space-y-3.5 pt-2 text-xs sm:text-sm">
+                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-obsidian-950/35 backdrop-blur-sm border border-white/20">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-champagne-200 shrink-0 mt-0.5"></i>
+                                <span class="text-white leading-relaxed">
+                                    SF No: 1081/2, Ideal Nahar, Near SVB Park, Kurumbapalayam Road, Kalapatti, Coimbatore – 641048
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-obsidian-950/35 backdrop-blur-sm border border-white/20">
+                                <i data-lucide="phone" class="w-4 h-4 text-champagne-200 shrink-0"></i>
+                                <div class="text-white">
+                                    <a href="tel:+919159099000" class="hover:text-champagne-200 transition font-bold">+91 91590 99000</a>
+                                    <span class="mx-1.5 text-white/60">/</span>
+                                    <a href="tel:+919786313334" class="hover:text-champagne-200 transition font-bold">+91 97863 13334</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-obsidian-950/35 backdrop-blur-sm border border-white/20">
+                                <i data-lucide="mail" class="w-4 h-4 text-champagne-200 shrink-0"></i>
+                                <a href="mailto:info.idealzeeschool@gmail.com" class="text-white hover:text-champagne-200 hover:underline font-semibold break-all">
+                                    info.idealzeeschool@gmail.com
+                                </a>
+                            </div>
+
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-obsidian-950/35 backdrop-blur-sm border border-white/20">
+                                <i data-lucide="globe" class="w-4 h-4 text-champagne-200 shrink-0"></i>
+                                <a href="https://idealzeeschool.org/" target="_blank" rel="noopener noreferrer" class="text-white hover:text-champagne-200 hover:underline font-semibold">
+                                    https://idealzeeschool.org/
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/25 flex items-center justify-between text-xs text-white/95">
+                        <span>CBSE Affiliated</span>
+                        <span class="text-champagne-200 font-bold">Kalapatti, Coimbatore</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Compact Interactive Footer Dock -->
+    <footer class="bg-deep-blue-bar text-slate-300 border-t border-navy-500/30 py-3 px-4 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
+            <div class="flex items-center gap-2 text-white font-semibold">
+                <span class="w-2 h-2 rounded-full bg-navy-400"></span>
+                <span>&copy; 2026 The Ideal Mount Litera Zee School, Coimbatore</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-slate-300 font-medium">
+                <button onclick="switchView('overview')" class="hover:text-navy-400 transition cursor-pointer">Overview</button>
+                <button onclick="switchView('academics')" class="hover:text-navy-400 transition cursor-pointer">Academics</button>
+                <button onclick="switchView('campus')" class="hover:text-navy-400 transition cursor-pointer">Campus</button>
+                <button onclick="switchView('events')" class="hover:text-navy-400 transition cursor-pointer">Events</button>
+                <button onclick="switchView('campus-contact-footer')" class="hover:text-navy-400 transition cursor-pointer">Campus Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Past Event Gallery Lightbox Modal -->
+    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/85 backdrop-blur-sm">
+        <div class="bg-deep-blue-panel rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-navy-500/35 flex flex-col max-h-[92vh]">
+            <div class="relative h-56 sm:h-68 bg-obsidian-800 shrink-0">
+                <img id="modal-ev-image" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/35 to-transparent"></div>
+                <button onclick="closeEventModal()" aria-label="Close Gallery Lightbox" class="absolute top-4 right-4 p-2.5 rounded-xl bg-obsidian-900/90 hover:bg-navy-500 text-white hover:text-obsidian-950 border border-navy-400/40 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-1.5">
+                            <span id="modal-ev-category" class="px-3 py-1 rounded-full bg-champagne-400 text-obsidian-950 text-[11px] font-bold uppercase tracking-wider">Category</span>
+                            <span id="modal-ev-date" class="px-3 py-1 rounded-full bg-navy-500 text-obsidian-950 text-xs font-bold">Date</span>
+                        </div>
+                        <h3 id="modal-ev-title" class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">Event Title</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-7 space-y-4 overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-2 text-xs font-semibold text-navy-300 bg-obsidian-800 px-3.5 py-2.5 rounded-xl border border-navy-500/25">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-navy-400 shrink-0"></i>
+                    <span id="modal-ev-venue">Venue</span>
+                </div>
+                <p id="modal-ev-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-navy-400 mb-2">Memorable Highlights</h4>
+                    <ul id="modal-ev-highlights" class="space-y-2 text-sm text-slate-200"></ul>
+                </div>
+
+                <div class="pt-4 border-t border-obsidian-700 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button onclick="navigateEventModal(-1)" aria-label="Previous Event" class="px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-slate-200 border border-navy-500/30 text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            <span>Previous</span>
+                        </button>
+                        <button onclick="navigateEventModal(1)" aria-label="Next Event" class="px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-slate-200 border border-navy-500/30 text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer">
+                            <span>Next</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <span id="modal-ev-counter" class="text-xs font-semibold text-slate-400 hidden sm:inline">1 of 6</span>
+                    <button onclick="closeEventModal()" class="px-5 py-2 rounded-xl bg-navy-500 hover:bg-navy-400 text-obsidian-950 text-xs font-bold transition shadow-sm cursor-pointer">
+                        Close Gallery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Application Logic -->
+    <script>
+        // =============================================================
+        // 1. VIEW SWITCHER & MOBILE NAVIGATION
+        // =============================================================
+        const viewLabels = {
+            overview: 'Overview',
+            academics: 'Academics',
+            campus: 'Campus',
+            events: 'Events',
+            contact: 'Campus Contact'
+        };
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        function switchView(viewName) {
+            if (viewName === 'campus-contact-footer') {
+                document.getElementById('campus-contact-footer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+            document.querySelectorAll('.view-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            const targetPanel = document.getElementById(`view-${viewName}`);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            // Update desktop tab styles (Sky Blue active state on Dark Slate bar)
+            document.querySelectorAll('.app-nav-tab').forEach(tab => {
+                tab.classList.remove('bg-navy-500', 'text-obsidian-950', 'font-bold', 'shadow-sm');
+                tab.classList.add('text-slate-200', 'font-semibold', 'hover:bg-obsidian-700');
+                const icon = tab.querySelector('svg');
+                if (icon) {
+                    icon.classList.remove('text-obsidian-950');
+                    icon.classList.add('text-navy-400');
+                }
+            });
+
+            const activeTab = document.getElementById(`nav-tab-${viewName}`);
+            if (activeTab) {
+                activeTab.classList.remove('text-slate-200', 'font-semibold', 'hover:bg-obsidian-700');
+                activeTab.classList.add('bg-navy-500', 'text-obsidian-950', 'font-bold', 'shadow-sm');
+                const activeIcon = activeTab.querySelector('svg');
+                if (activeIcon) {
+                    activeIcon.classList.remove('text-navy-400');
+                    activeIcon.classList.add('text-obsidian-950');
+                }
+            }
+
+            const mobileLabel = document.getElementById('mobile-active-label');
+            if (mobileLabel && viewLabels[viewName]) {
+                mobileLabel.textContent = viewLabels[viewName];
+            }
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+
+            const mainEl = document.querySelector('main');
+            if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            lucide.createIcons();
+        }
+
+        // =============================================================
+        // 2. OVERVIEW: INTERACTIVE PILLARS & GUIDING MAXIMS
+        // =============================================================
+        const schoolPillars = [
+            {
+                id: 'homelike',
+                label: 'Homelike Environment',
+                icon: 'home',
+                title: 'Warm, Nature-Touched Sanctuary in Kalapatti',
+                desc: 'Thoughtfully designed architecture nestled in a peaceful, nature-touched setting so every learner feels emotionally secure, welcomed, and eager to attend school each day.'
+            },
+            {
+                id: 'educators',
+                label: 'Quality Educators',
+                icon: 'user-check',
+                title: 'Dedicated Mentors & Facilitators',
+                desc: 'Caring, well-organized educators trained under the Zee Learn Limited pedagogical framework who guide smooth transitions and personalize support for every student.'
+            },
+            {
+                id: 'safety',
+                label: 'Safety & Security',
+                icon: 'shield-check',
+                title: 'Comprehensive Campus & Transport Care',
+                desc: 'Attentive campus supervision, child-safe facilities, and organized Coimbatore school busing ensure complete peace of mind for families.'
+            },
+            {
+                id: 'playtolearn',
+                label: 'Play to Learn',
+                icon: 'blocks',
+                title: 'Serious Thinking Meets Playful Inventiveness',
+                desc: 'Hands-on experiential discovery and STEAM activities turn curiosity into deep conceptual understanding rather than rote memorization.'
+            },
+            {
+                id: 'languages',
+                label: 'New Languages',
+                icon: 'languages',
+                title: 'Multilingual Fluency & Expression',
+                desc: 'Special emphasis on teaching new languages, storytelling, and articulate communication to prepare confident global citizens.'
+            }
+        ];
+
+        let activePillarId = 'homelike';
+
+        function selectPillar(id) {
+            activePillarId = id;
+            const pillsContainer = document.getElementById('pillar-pills');
+            const detailCard = document.getElementById('pillar-detail-card');
+            const pillar = schoolPillars.find(p => p.id === id) || schoolPillars[0];
+
+            pillsContainer.innerHTML = schoolPillars.map(p => {
+                const isSelected = p.id === id;
+                return `
+                    <button onclick="selectPillar('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 ${
+                        isSelected
+                            ? 'bg-champagne-400 text-obsidian-950 font-bold shadow-sm'
+                            : 'bg-obsidian-950/45 text-white border border-white/25 hover:bg-obsidian-950/70'
+                    }">
+                        <i data-lucide="${p.icon}" class="w-3.5 h-3.5"></i>
+                        <span>${p.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            detailCard.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-navy-500/20 border border-navy-400/40 text-navy-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="${pillar.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-snug">${pillar.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">${pillar.desc}</p>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        const guidingMaxims = [
+            {
+                quote: "Don't just belong—participate",
+                reflection: "Every student is encouraged to step forward, contribute ideas, and actively shape classroom and campus life."
+            },
+            {
+                quote: "Don't just care—help",
+                reflection: "Compassion translates into everyday action through peer support, teamwork, and community service."
+            },
+            {
+                quote: "Don't just believe—practice",
+                reflection: "Integrity and core values are lived consistently in academics, sports, and personal conduct."
+            },
+            {
+                quote: "Don't just be fair—be kind",
+                reflection: "Empathy, inclusivity, and mutual respect form the heartbeat of our homelike school culture."
+            },
+            {
+                quote: "Don't just dream—work",
+                reflection: "Purposeful effort, curiosity, and perseverance transform youthful aspirations into real achievement."
+            }
+        ];
+
+        function renderMaximStack() {
+            document.getElementById('maxim-stack').innerHTML = guidingMaxims.map(item => `
+                <div class="p-4 rounded-2xl bg-deep-blue-card border-l-4 border-navy-500">
+                    <p class="font-serif text-lg sm:text-xl font-bold italic text-champagne-300 leading-snug">
+                        &ldquo;${item.quote}&rdquo;
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                        ${item.reflection}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // =============================================================
+        // 3. ACADEMIC EXPLORER (2D STAGE x LENS MATRIX)
+        // =============================================================
+        const academicMatrix = {
+            kindergarten: {
+                badge: 'Kindergarten | Play-to-Learn & Homelike Early Years',
+                image: 'KG 1.jpg',
+                fallback: 'https://placehold.co/700x500/172536/63B8E8?text=Kindergarten',
+                curriculum: {
+                    title: 'Kindergarten: Joyful Discovery & Play-to-Learn Foundations',
+                    summary: 'Rooted in a play-to-learn philosophy and homelike environment, our early years program builds foundational literacy, numeracy, and social confidence in a safe, nurturing space.',
+                    points: [
+                        'Play-to-learn activities that spark natural curiosity and confidence',
+                        'Early introduction to new languages, phonics, and expressive storytelling',
+                        'Safe, homelike classrooms led by caring early-years educators',
+                        'Gentle transition from home to school with individualized attention'
+                    ],
+                    spotlightLabel: 'Key Milestone',
+                    spotlightText: 'Confident communication, foundational number sense, and joyful school readiness.'
+                },
+                steam: {
+                    title: 'Early STEAM: Sensory Wonder & Hands-On Exploration',
+                    summary: 'Young learners explore shapes, patterns, nature, building blocks, and creative arts—cultivating observation and curiosity from day one.',
+                    points: [
+                        'Tactile geometry, sorting, and pattern-building studios',
+                        'Nature observation walks in our calm Kalapatti campus',
+                        'Creative arts, color exploration, and imaginative construction',
+                        'Cause-and-effect discovery games designed for young minds'
+                    ],
+                    spotlightLabel: 'STEAM Focus',
+                    spotlightText: 'Learning through touch, observation, creative play, and guided wonder.'
+                },
+                cocurricular: {
+                    title: 'Early Co-Curriculars: Rhythm, Movement & Expression',
+                    summary: 'Balanced physical play, music, storytelling circles, and group games nurture motor coordination, sharing, and joyful self-expression.',
+                    points: [
+                        'Music, rhythmic movement, and action rhymes',
+                        'Fine-motor craft workshops, clay modeling, and painting',
+                        'Guided outdoor play promoting teamwork and balance',
+                        'Cultural celebrations introducing values and kindness'
+                    ],
+                    spotlightLabel: 'Enrichment Hub',
+                    spotlightText: 'Language Circles, Puppet Theatre, Rhythm Studio & Guided Outdoor Play.'
+                }
+            },
+            primary: {
+                badge: 'Primary School | Strong Academic & Language Foundations',
+                image: 'Primary 1.jpg',
+                fallback: 'https://placehold.co/700x500/172536/63B8E8?text=Primary+School',
+                curriculum: {
+                    title: 'Primary School: Core Literacy, Numeracy & Curiosity',
+                    summary: 'Aligned with CBSE standards and Zee Learn pedagogy, our Primary stage builds strong conceptual foundations while encouraging critical thinking and multilingual fluency.',
+                    points: [
+                        'Conceptual Mathematics and structured English enrichment',
+                        'Dedicated focus on teaching new languages and articulate speech',
+                        'Inquiry-led Environmental Studies connecting classroom to real life',
+                        'Supportive, continuous feedback from quality educators'
+                    ],
+                    spotlightLabel: 'Key Milestone',
+                    spotlightText: 'Strong reading comprehension, mathematical reasoning, and confident expression.'
+                },
+                steam: {
+                    title: 'Primary STEAM: Integrated Science, Arts & Problem-Solving',
+                    summary: 'Students connect Science, Technology, Engineering, Arts, and Mathematics through guided experiments, logic puzzles, and creative model making.',
+                    points: [
+                        'Hands-on science demonstrations and simple engineering challenges',
+                        'Foundational digital literacy and logical thinking exercises',
+                        'Visual arts integrated with geometric and scientific concepts',
+                        'Collaborative team tasks encouraging inventive thinking'
+                    ],
+                    spotlightLabel: 'STEAM Focus',
+                    spotlightText: 'Connecting everyday questions to structured scientific and creative exploration.'
+                },
+                cocurricular: {
+                    title: 'Primary Co-Curriculars: Discovering Individual Talents',
+                    summary: 'A rich blend of sports, performing arts, and hobby clubs helps every child uncover strengths and build healthy habits.',
+                    points: [
+                        'Structured physical education, athletics, and team games',
+                        'Music, dance, drama, and visual arts showcases',
+                        'Reading clubs and multilingual storytelling competitions',
+                        'Value education reinforcing our Guiding Maxims'
+                    ],
+                    spotlightLabel: 'Enrichment Hub',
+                    spotlightText: 'Hobby Clubs, Junior Sports Squads, Literary Activities & Performing Arts.'
+                }
+            },
+            middle: {
+                badge: 'Middle School | Analytical Thinking, STEAM & Teamwork',
+                image: 'Secondary 1.jpg',
+                fallback: 'https://placehold.co/700x500/172536/63B8E8?text=Middle+School',
+                curriculum: {
+                    title: 'Middle School: Analytical Depth & Interdisciplinary Mastery',
+                    summary: 'Bridging foundational learning with specialized subjects, Middle School sharpens analytical reasoning, independent study habits, and collaborative communication.',
+                    points: [
+                        'Subject-specialist instruction across Sciences, Mathematics, and Humanities',
+                        'Advanced language proficiency and structured public speaking',
+                        'Research-oriented assignments in the collaborative Students Zone',
+                        'Mentorship focused on discipline, curiosity, and self-belief'
+                    ],
+                    spotlightLabel: 'Key Milestone',
+                    spotlightText: 'Independent critical thinking, articulate writing, and collaborative leadership.'
+                },
+                steam: {
+                    title: 'Middle STEAM: Applied Innovation & Prototype Building',
+                    summary: 'Students design working models, explore coding and engineering principles, and apply mathematical modeling to solve real-world problems.',
+                    points: [
+                        'Laboratory investigations in Physics, Chemistry, and Life Sciences',
+                        'Design-thinking workshops and working STEAM exhibition prototypes',
+                        'Computational thinking, coding fundamentals, and data literacy',
+                        'Creative arts integration fostering aesthetic and functional design'
+                    ],
+                    spotlightLabel: 'STEAM Focus',
+                    spotlightText: 'Moving from textbook concepts to hands-on experimentation and innovation.'
+                },
+                cocurricular: {
+                    title: 'Middle Co-Curriculars: Leadership & Team Spirit',
+                    summary: 'Inter-house competitions, debates, sports tournaments, and cultural festivals cultivate resilience, teamwork, and student leadership.',
+                    points: [
+                        'Debate forums, Youth Parliament, and language showcases',
+                        'Inter-house athletics, basketball, and team sports training',
+                        'Cultural ensembles, theatre productions, and fine arts',
+                        'Community outreach initiatives embodying "Don\'t just care—help"'
+                    ],
+                    spotlightLabel: 'Enrichment Hub',
+                    spotlightText: 'Students Zone Forums, Inter-House Sports, Debate & Cultural Ensembles.'
+                }
+            },
+            secondary: {
+                badge: 'Secondary School | CBSE Affiliated Higher Standards',
+                image: 'Senior 1.jpg',
+                fallback: 'https://placehold.co/700x500/172536/63B8E8?text=Secondary+CBSE',
+                curriculum: {
+                    title: 'Secondary School: CBSE Excellence & Future Readiness',
+                    summary: 'Aligned with CBSE higher standards of schooling, preparing students with academic rigor, ethical grounding, and clarity of purpose for board milestones and beyond.',
+                    points: [
+                        'Comprehensive CBSE curriculum mastery with structured assessments',
+                        'Personalized academic mentoring and exam-readiness workshops',
+                        'Strong emphasis on ethical values, responsibility, and self-direction',
+                        'Recognition of academic toppers and alumni mentorship pathways'
+                    ],
+                    spotlightLabel: 'Key Milestone',
+                    spotlightText: 'Strong CBSE board outcomes, intellectual maturity, and higher-education readiness.'
+                },
+                steam: {
+                    title: 'Secondary STEAM: Advanced Laboratories & Research Inquiry',
+                    summary: 'Senior learners conduct rigorous laboratory practicals, quantitative analysis, and interdisciplinary STEAM projects that connect theory to modern careers.',
+                    points: [
+                        'Dedicated Science and Computer laboratory practical sessions',
+                        'Applied mathematics, analytical problem-solving, and research projects',
+                        'Participation in regional and inter-school STEAM showcases',
+                        'Career orientation across science, engineering, commerce, and arts'
+                    ],
+                    spotlightLabel: 'STEAM Focus',
+                    spotlightText: 'Precision experimentation, analytical rigor, and real-world problem solving.'
+                },
+                cocurricular: {
+                    title: 'Secondary Co-Curriculars: Stewardship & Holistic Balance',
+                    summary: 'Leadership roles, varsity athletics, and cultural stewardship ensure senior students graduate as well-rounded, confident 21st-century leaders.',
+                    points: [
+                        'Student council leadership and event organization responsibilities',
+                        'Varsity sports representation and physical wellness',
+                        'Public speaking, literary leadership, and cultural mentoring',
+                        'Alumni network connections and community service projects'
+                    ],
+                    spotlightLabel: 'Enrichment Hub',
+                    spotlightText: 'Student Leadership Council, Varsity Sports, Toppers Forum & Alumni Connect.'
+                }
+            }
+        };
+
+        let currentAcadStage = 'kindergarten';
+        let currentAcadLens = 'curriculum';
+
+        function selectAcademicStage(stageKey) {
+            currentAcadStage = stageKey;
+            renderAcademicExplorer();
+        }
+
+        function selectAcademicLens(lensKey) {
+            currentAcadLens = lensKey;
+            renderAcademicExplorer();
+        }
+
+        function renderAcademicExplorer() {
+            // Update Stage Tabs
+            document.querySelectorAll('.acad-tab').forEach(btn => {
+                btn.classList.remove('bg-navy-500', 'text-obsidian-950', 'border-navy-400', 'shadow-sm');
+                btn.classList.add('bg-obsidian-800', 'text-slate-100', 'border-navy-500/25');
+                const sub = btn.querySelector('span:first-child');
+                if (sub) {
+                    sub.classList.remove('text-obsidian-900');
+                    sub.classList.add('text-navy-400');
+                }
+            });
+
+            const activeStageBtn = document.getElementById(`acad-tab-${currentAcadStage}`);
+            if (activeStageBtn) {
+                activeStageBtn.classList.remove('bg-obsidian-800', 'text-slate-100', 'border-navy-500/25');
+                activeStageBtn.classList.add('bg-navy-500', 'text-obsidian-950', 'border-navy-400', 'shadow-sm');
+                const activeSub = activeStageBtn.querySelector('span:first-child');
+                if (activeSub) {
+                    activeSub.classList.remove('text-navy-400');
+                    activeSub.classList.add('text-obsidian-900');
+                }
+            }
+
+            // Update Lens Buttons
+            document.querySelectorAll('.acad-lens-btn').forEach(btn => {
+                btn.classList.remove('bg-champagne-400', 'text-obsidian-950', 'font-bold', 'shadow-sm');
+                btn.classList.add('text-slate-200', 'font-semibold', 'hover:bg-obsidian-700');
+            });
+
+            const activeLensBtn = document.getElementById(`lens-btn-${currentAcadLens}`);
+            if (activeLensBtn) {
+                activeLensBtn.classList.remove('text-slate-200', 'font-semibold', 'hover:bg-obsidian-700');
+                activeLensBtn.classList.add('bg-champagne-400', 'text-obsidian-950', 'font-bold', 'shadow-sm');
+            }
+
+            // Render Content Panel
+            const stageObj = academicMatrix[currentAcadStage];
+            const lensObj = stageObj[currentAcadLens];
+            const panel = document.getElementById('academic-stage-panel');
+
+            panel.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-obsidian-900 border border-navy-400/40 text-navy-300 text-xs font-bold tracking-wide">
+                            ${stageObj.badge}
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
+                            ${lensObj.title}
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            ${lensObj.summary}
+                        </p>
+                        <ul class="space-y-2.5 pt-1">
+                            ${lensObj.points.map(pt => `
+                                <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                                    <span class="w-5 h-5 rounded-full bg-navy-500 text-obsidian-950 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">&#10003;</span>
+                                    <span>${pt}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="p-4 rounded-2xl bg-obsidian-900 border border-navy-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-champagne-400 block">${lensObj.spotlightLabel}</span>
+                                <p class="text-sm font-medium text-slate-100 mt-0.5">${lensObj.spotlightText}</p>
+                            </div>
+                            <button onclick="switchView('campus-contact-footer')" class="px-4 py-2 rounded-xl bg-navy-500 hover:bg-navy-400 text-obsidian-950 text-xs font-bold transition shrink-0 shadow-sm cursor-pointer">
+                                Enquire Now &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl overflow-hidden border-2 border-navy-500/35 shadow-md bg-obsidian-900">
+                            <img src="${stageObj.image}" onerror="this.onerror=null;this.src='${stageObj.fallback}';" alt="${lensObj.title}" class="w-full h-64 sm:h-80 object-cover">
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =============================================================
+        // 4. CAMPUS & COMMUNITY (ZONE SWITCHER + TESTIMONIALS CAROUSEL)
+        // =============================================================
+        const campusZones = [
+            {
+                id: 'steam-labs',
+                label: 'STEAM & Innovation Labs',
+                icon: 'cpu',
+                tag: 'Hands-On Discovery',
+                title: 'STEAM & Science Innovation Spaces',
+                desc: 'Dedicated learning environments where Science, Technology, Engineering, Arts, and Mathematics converge—enabling students to test hypotheses, build prototypes, and think critically.',
+                features: ['Interactive science & mathematics exploration', 'Design-thinking & model-building stations', 'Guided faculty mentorship for exhibitions'],
+                images: ['photos/campus-zones/steam-labs-1.jpg', 'photos/campus-zones/steam-labs-2.jpg', 'photos/campus-zones/steam-labs-3.jpg', 'photos/campus-zones/steam-labs-4.jpg', 'photos/campus-zones/steam-labs-5.jpg'],
+                fallback: 'https://placehold.co/800x450/172536/63B8E8?text=STEAM+Labs'
+            },
+            {
+                id: 'students-zone',
+                label: 'Students Zone Hub',
+                icon: 'users',
+                tag: 'Peer Collaboration',
+                title: 'Students Zone & Collaborative Learning Hub',
+                desc: 'A dedicated space where learners exchange ideas, work on group projects, practice public speaking, and build confidence socially and academically.',
+                features: ['Collaborative project & discussion tables', 'Language clubs & reading circles', 'Peer leadership and presentation practice'],
+                images: ['photos/campus-zones/students-zone-1.jpg', 'photos/campus-zones/students-zone-2.jpg', 'photos/campus-zones/students-zone-3.jpg', 'photos/campus-zones/students-zone-4.jpg', 'photos/campus-zones/students-zone-5.jpg'],
+                fallback: 'https://placehold.co/800x450/172536/63B8E8?text=Students+Zone'
+            },
+            {
+                id: 'early-wing',
+                label: 'Play-to-Learn Wing',
+                icon: 'sparkles',
+                tag: 'Homelike & Safe',
+                title: 'Kindergarten & Play-to-Learn Sanctuary',
+                desc: 'Designed around warmth, safety, and natural light so young learners enjoy a seamless transition from home into joyful early education.',
+                features: ['Child-safe furniture & sensory activity zones', 'Attentive educator supervision', 'Calm, nature-touched Kalapatti surroundings'],
+                images: ['photos/campus-zones/early-wing-1.jpg', 'photos/campus-zones/early-wing-2.jpg', 'photos/campus-zones/early-wing-3.jpg', 'photos/campus-zones/early-wing-4.jpg', 'photos/campus-zones/early-wing-5.jpg'],
+                fallback: 'https://placehold.co/800x450/172536/63B8E8?text=Play-to-Learn+Wing'
+            },
+            {
+                id: 'sports-arena',
+                label: 'Sports & Co-Curriculars',
+                icon: 'trophy',
+                tag: 'Holistic Vitality',
+                title: 'Outdoor Athletics & Co-Curricular Arena',
+                desc: 'Expansive play and activity areas supporting athletics, team sports, cultural rehearsals, and fitness programs that build discipline and teamwork.',
+                features: ['Track, athletics & team sports coaching', 'Cultural stage & creative arts spaces', 'Annual Sports Meet & inter-house tournaments'],
+                images: ['photos/campus-zones/sports-arena-1.jpg', 'photos/campus-zones/sports-arena-2.jpg', 'photos/campus-zones/sports-arena-3.jpg', 'photos/campus-zones/sports-arena-4.jpg', 'photos/campus-zones/sports-arena-5.jpg'],
+                fallback: 'https://placehold.co/800x450/172536/63B8E8?text=Sports+Arena'
+            },
+            {
+                id: 'transport',
+                label: 'Coimbatore Busing',
+                icon: 'bus',
+                tag: 'Safe Commute',
+                title: 'Organized School Transportation Network',
+                desc: 'Reliable, well-supervised school bus routes connecting Kalapatti, Kurumbapalayam Road, and surrounding Coimbatore neighborhoods with punctual pickup and drop-off.',
+                features: ['Trained drivers & attentive bus attendants', 'Structured routes across Coimbatore', 'Strict safety & punctuality protocols'],
+                images: ['photos/campus-zones/transport-1.jpg'],
+                fallback: 'https://placehold.co/800x450/172536/63B8E8?text=School+Transportation'
+            }
+        ];
+
+        let activeZoneId = 'steam-labs';
+        let activeZonePhoto = 0;
+
+        function selectZonePhoto(i) {
+            activeZonePhoto = i;
+            selectCampusZone(activeZoneId, true);
+        }
+
+        function selectCampusZone(zoneId, keepPhoto) {
+            if (!keepPhoto) activeZonePhoto = 0;
+            activeZoneId = zoneId;
+            const zone = campusZones.find(z => z.id === zoneId) || campusZones[0];
+
+            document.getElementById('campus-zone-tabs').innerHTML = campusZones.map(z => {
+                const isSelected = z.id === zoneId;
+                return `
+                    <button onclick="selectCampusZone('${z.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 ${
+                        isSelected
+                            ? 'bg-navy-500 text-obsidian-950 font-bold shadow-sm'
+                            : 'bg-obsidian-800 text-slate-200 border border-navy-500/25 hover:border-navy-400'
+                    }">
+                        <i data-lucide="${z.icon}" class="w-3.5 h-3.5 ${isSelected ? 'text-obsidian-950' : 'text-navy-400'}"></i>
+                        <span>${z.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('campus-zone-spotlight').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                    <div class="sm:col-span-5 space-y-2">
+                        <div class="rounded-xl overflow-hidden border border-navy-500/30 bg-obsidian-900">
+                            <img src="${zone.images[activeZonePhoto]}" onerror="this.onerror=null;this.src='${zone.fallback}';" alt="${zone.title} - photo ${activeZonePhoto + 1} of ${zone.images.length}" class="w-full h-48 sm:h-56 object-cover">
+                        </div>
+                        ${zone.images.length > 1 ? `<div class="grid grid-cols-5 gap-1.5">
+                            ${zone.images.map((src, i) => `
+                                <button type="button" onclick="selectZonePhoto(${i})" aria-label="Show photo ${i + 1}" class="rounded-lg overflow-hidden border-2 cursor-pointer transition ${i === activeZonePhoto ? 'border-champagne-400' : 'border-navy-500/30 opacity-70 hover:opacity-100'}">
+                                    <img src="${src}" alt="" class="w-full h-10 sm:h-12 object-cover">
+                                </button>
+                            `).join('')}
+                        </div>` : ''}
+                    </div>
+                    <div class="sm:col-span-7 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-obsidian-900 border border-navy-400/40 text-navy-300 text-[11px] font-bold uppercase tracking-wider">
+                            ${zone.tag}
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">
+                            ${zone.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            ${zone.desc}
+                        </p>
+                        <ul class="space-y-1.5 pt-1">
+                            ${zone.features.map(f => `
+                                <li class="flex items-center gap-2 text-xs font-medium text-slate-200">
+                                    <span class="w-4 h-4 rounded-full bg-navy-500 text-obsidian-950 flex items-center justify-center text-[10px] font-bold shrink-0">&#10003;</span>
+                                    <span>${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        const parentTestimonials = [
+            {
+                quote: "Our daughter is very happy here, her transition was made easier under the guidance of her Mam. The teachers are fantastic and it has made our jobs as parents easier.",
+                author: "Revathi S",
+                role: "Parent &bull; Kalapatti Campus"
+            },
+            {
+                quote: "Every day my children are looking forward to coming to school. They very much enjoy their time in school and learning new things each and every day.",
+                author: "Shanmugam A",
+                role: "Parent &bull; Coimbatore"
+            },
+            {
+                quote: "Fantastic school! The teachers are professional, caring and well organized. The admissions process was outstanding, and they truly want the best for your child.",
+                author: "Preethi Shan",
+                role: "Parent &bull; Coimbatore"
+            }
+        ];
+
+        let currentTestimonialIdx = 0;
+
+        function renderTestimonialCarousel() {
+            const item = parentTestimonials[currentTestimonialIdx];
+            document.getElementById('testimonial-counter').textContent = `${currentTestimonialIdx + 1} of ${parentTestimonials.length}`;
+            document.getElementById('testimonial-stage').innerHTML = `
+                <i data-lucide="quote" class="w-7 h-7 text-cerulean-400"></i>
+                <p class="text-sm sm:text-base text-linen italic leading-relaxed">
+                    &ldquo;${item.quote}&rdquo;
+                </p>
+                <div class="pt-3 border-t border-cerulean-400/25">
+                    <p class="font-serif font-bold text-lg text-linen">${item.author}</p>
+                    <p class="text-xs text-cerulean-300 font-semibold">${item.role}</p>
+                </div>
+            `;
+            document.getElementById('testimonial-dots').innerHTML = parentTestimonials.map((_, idx) => `
+                <button onclick="goTestimonial(${idx})" aria-label="Testimonial ${idx + 1}" class="h-2 rounded-full transition-all cursor-pointer ${
+                    idx === currentTestimonialIdx ? 'w-6 bg-cerulean-400' : 'w-2 bg-cerulean-400/30 hover:bg-cerulean-400/60'
+                }"></button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function stepTestimonial(delta) {
+            currentTestimonialIdx = (currentTestimonialIdx + delta + parentTestimonials.length) % parentTestimonials.length;
+            renderTestimonialCarousel();
+        }
+
+        function goTestimonial(idx) {
+            currentTestimonialIdx = idx;
+            renderTestimonialCarousel();
+        }
+
+        // =============================================================
+        // 5. EVENTS GALLERY & LIGHTBOX MODAL
+        // =============================================================
+        const pastEvents = [
+            {"id": "school-photo-001", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-01.jpg", "fallback": "photos/learning/learning-01.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-002", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-02.jpg", "fallback": "photos/learning/learning-02.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-003", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-03.jpg", "fallback": "photos/learning/learning-03.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-004", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-04.jpg", "fallback": "photos/learning/learning-04.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-005", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-05.jpg", "fallback": "photos/learning/learning-05.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-006", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-06.jpg", "fallback": "photos/learning/learning-06.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-007", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-07.jpg", "fallback": "photos/learning/learning-07.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-008", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-08.jpg", "fallback": "photos/learning/learning-08.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-009", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-09.jpg", "fallback": "photos/learning/learning-09.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-010", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-10.jpg", "fallback": "photos/learning/learning-10.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-011", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-11.jpg", "fallback": "photos/learning/learning-11.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-012", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-12.jpg", "fallback": "photos/learning/learning-12.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-013", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-13.jpg", "fallback": "photos/learning/learning-13.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-014", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-14.jpg", "fallback": "photos/learning/learning-14.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-015", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-15.jpg", "fallback": "photos/learning/learning-15.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-016", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-16.jpg", "fallback": "photos/learning/learning-16.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-017", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-17.jpg", "fallback": "photos/learning/learning-17.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-018", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-18.jpg", "fallback": "photos/learning/learning-18.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-019", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-19.jpg", "fallback": "photos/learning/learning-19.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-020", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-20.jpg", "fallback": "photos/learning/learning-20.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-021", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-21.jpg", "fallback": "photos/learning/learning-21.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-022", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-22.jpg", "fallback": "photos/learning/learning-22.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-023", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-23.jpg", "fallback": "photos/learning/learning-23.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-024", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-24.jpg", "fallback": "photos/learning/learning-24.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-025", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-25.jpg", "fallback": "photos/learning/learning-25.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-026", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-26.jpg", "fallback": "photos/learning/learning-26.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-027", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-27.jpg", "fallback": "photos/learning/learning-27.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-028", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-28.jpg", "fallback": "photos/learning/learning-28.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-029", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-29.jpg", "fallback": "photos/learning/learning-29.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-030", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-30.jpg", "fallback": "photos/learning/learning-30.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-031", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-31.jpg", "fallback": "photos/learning/learning-31.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-032", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-32.jpg", "fallback": "photos/learning/learning-32.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-033", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-33.jpg", "fallback": "photos/learning/learning-33.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-034", "category": "Learning", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Learning in Action", "summary": "A school photograph capturing classroom learning, practical activities or student collaboration.", "image": "photos/learning/learning-34.jpg", "fallback": "photos/learning/learning-34.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Learning & Academics", "Selected for the school gallery"]},
+            {"id": "school-photo-035", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-01.jpg", "fallback": "photos/campus/campus-01.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-036", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-02.jpg", "fallback": "photos/campus/campus-02.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-037", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-03.jpg", "fallback": "photos/campus/campus-03.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-038", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-04.jpg", "fallback": "photos/campus/campus-04.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-039", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-05.jpg", "fallback": "photos/campus/campus-05.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-040", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-06.jpg", "fallback": "photos/campus/campus-06.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-041", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-07.jpg", "fallback": "photos/campus/campus-07.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-042", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-08.jpg", "fallback": "photos/campus/campus-08.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-043", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-09.jpg", "fallback": "photos/campus/campus-09.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-044", "category": "Campus", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Our Campus", "summary": "A photograph showcasing the school's campus, facilities or outdoor learning environment.", "image": "photos/campus/campus-10.jpg", "fallback": "photos/campus/campus-10.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Campus & Facilities", "Selected for the school gallery"]},
+            {"id": "school-photo-045", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-01.jpg", "fallback": "photos/sports/sports-01.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-046", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-02.jpg", "fallback": "photos/sports/sports-02.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-047", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-03.jpg", "fallback": "photos/sports/sports-03.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-048", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-04.jpg", "fallback": "photos/sports/sports-04.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-049", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-05.jpg", "fallback": "photos/sports/sports-05.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-050", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-06.jpg", "fallback": "photos/sports/sports-06.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-051", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-07.jpg", "fallback": "photos/sports/sports-07.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-052", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-08.jpg", "fallback": "photos/sports/sports-08.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-053", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-09.jpg", "fallback": "photos/sports/sports-09.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-054", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-10.jpg", "fallback": "photos/sports/sports-10.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-055", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-11.jpg", "fallback": "photos/sports/sports-11.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-056", "category": "Sports", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Sports & Outdoor Life", "summary": "A moment from student sports, physical education or outdoor activities.", "image": "photos/sports/sports-12.jpg", "fallback": "photos/sports/sports-12.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Sports & Outdoor Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-057", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-01.jpg", "fallback": "photos/achievements/achievements-01.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-058", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-02.jpg", "fallback": "photos/achievements/achievements-02.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-059", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-03.jpg", "fallback": "photos/achievements/achievements-03.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-060", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-04.jpg", "fallback": "photos/achievements/achievements-04.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-061", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-05.jpg", "fallback": "photos/achievements/achievements-05.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-062", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-06.jpg", "fallback": "photos/achievements/achievements-06.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-063", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-07.jpg", "fallback": "photos/achievements/achievements-07.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-064", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-08.jpg", "fallback": "photos/achievements/achievements-08.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-065", "category": "Achievements", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Student Achievement", "summary": "A photograph recognising student participation, effort or achievement.", "image": "photos/achievements/achievements-09.jpg", "fallback": "photos/achievements/achievements-09.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Student Achievements", "Selected for the school gallery"]},
+            {"id": "school-photo-066", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-01.jpg", "fallback": "photos/arts-culture/arts-culture-01.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-067", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-02.jpg", "fallback": "photos/arts-culture/arts-culture-02.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-068", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-03.jpg", "fallback": "photos/arts-culture/arts-culture-03.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-069", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-04.jpg", "fallback": "photos/arts-culture/arts-culture-04.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-070", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-05.jpg", "fallback": "photos/arts-culture/arts-culture-05.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-071", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-06.jpg", "fallback": "photos/arts-culture/arts-culture-06.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-072", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-07.jpg", "fallback": "photos/arts-culture/arts-culture-07.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-073", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-08.jpg", "fallback": "photos/arts-culture/arts-culture-08.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-074", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-09.jpg", "fallback": "photos/arts-culture/arts-culture-09.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-075", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-10.jpg", "fallback": "photos/arts-culture/arts-culture-10.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-076", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-11.jpg", "fallback": "photos/arts-culture/arts-culture-11.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-077", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-12.jpg", "fallback": "photos/arts-culture/arts-culture-12.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-078", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-13.jpg", "fallback": "photos/arts-culture/arts-culture-13.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-079", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-14.jpg", "fallback": "photos/arts-culture/arts-culture-14.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-080", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-15.jpg", "fallback": "photos/arts-culture/arts-culture-15.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-081", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-16.jpg", "fallback": "photos/arts-culture/arts-culture-16.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-082", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-17.jpg", "fallback": "photos/arts-culture/arts-culture-17.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-083", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-18.jpg", "fallback": "photos/arts-culture/arts-culture-18.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-084", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-19.jpg", "fallback": "photos/arts-culture/arts-culture-19.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-085", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-20.jpg", "fallback": "photos/arts-culture/arts-culture-20.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-086", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-21.jpg", "fallback": "photos/arts-culture/arts-culture-21.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-087", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-22.jpg", "fallback": "photos/arts-culture/arts-culture-22.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-088", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-23.jpg", "fallback": "photos/arts-culture/arts-culture-23.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-089", "category": "Arts & Culture", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "Creative Expression", "summary": "A photograph of students participating in artistic, cultural or stage activities.", "image": "photos/arts-culture/arts-culture-24.jpg", "fallback": "photos/arts-culture/arts-culture-24.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Arts & Cultural Activities", "Selected for the school gallery"]},
+            {"id": "school-photo-090", "category": "Events", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "School Life & Celebrations", "summary": "A photograph capturing a school gathering, celebration or community event.", "image": "photos/events/events-01.jpg", "fallback": "photos/events/events-01.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Celebrations & School Events", "Selected for the school gallery"]},
+            {"id": "school-photo-091", "category": "Events", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "School Life & Celebrations", "summary": "A photograph capturing a school gathering, celebration or community event.", "image": "photos/events/events-02.jpg", "fallback": "photos/events/events-02.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Celebrations & School Events", "Selected for the school gallery"]},
+            {"id": "school-photo-092", "category": "Events", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "School Life & Celebrations", "summary": "A photograph capturing a school gathering, celebration or community event.", "image": "photos/events/events-03.jpg", "fallback": "photos/events/events-03.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Celebrations & School Events", "Selected for the school gallery"]},
+            {"id": "school-photo-093", "category": "Events", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "School Life & Celebrations", "summary": "A photograph capturing a school gathering, celebration or community event.", "image": "photos/events/events-04.jpg", "fallback": "photos/events/events-04.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Celebrations & School Events", "Selected for the school gallery"]},
+            {"id": "school-photo-094", "category": "Events", "date": "SCHOOL LIFE", "venue": "The Ideal Mount Litera Zee School, Coimbatore", "title": "School Life & Celebrations", "summary": "A photograph capturing a school gathering, celebration or community event.", "image": "photos/events/events-05.jpg", "fallback": "photos/events/events-05.jpg", "highlights": ["Original photograph from the school's supplied photo collection", "Celebrations & School Events", "Selected for the school gallery"]}
+        ];
+        let currentFilteredEvents = [...pastEvents];
+        let activeModalIndex = 0;
+
+        function renderEvents(categoryFilter = 'All') {
+            const grid = document.getElementById('events-grid');
+            currentFilteredEvents = categoryFilter === 'All'
+                ? [...pastEvents]
+                : pastEvents.filter(ev => ev.category === categoryFilter);
+
+            const count = document.getElementById('gallery-photo-count');
+            if (count) count.textContent = `${currentFilteredEvents.length} photos`;
+
+            grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-2";
+            grid.innerHTML = currentFilteredEvents.map((ev, index) => `
+                <button type="button" onclick="openEventModal(${index})"
+                    aria-label="Open photograph ${index + 1}"
+                    class="group relative aspect-square overflow-hidden rounded-lg bg-obsidian-950 focus:outline-none focus:ring-2 focus:ring-navy-400">
+                    <img
+                        src="${ev.image}"
+                        onerror="this.onerror=null;this.src='${ev.fallback}';"
+                        alt="School photograph"
+                        loading="lazy"
+                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    >
+                    <span class="absolute inset-0 bg-obsidian-950/0 group-hover:bg-obsidian-950/10 transition-colors"></span>
+                </button>
+            `).join('');
+        }
+
+        function filterEvents(category) {
+            document.querySelectorAll('.ev-filter').forEach(btn => {
+                btn.setAttribute('aria-selected', 'false');
+                btn.classList.remove('bg-navy-500', 'text-obsidian-950', 'ring-navy-300', 'shadow-sm', 'font-semibold');
+                btn.classList.add('bg-obsidian-800', 'text-slate-200', 'ring-navy-500/25', 'font-medium');
+            });
+            const id = `ev-filter-${category.replaceAll(' ', '-').replaceAll('&', 'and')}`;
+            const active = document.getElementById(id);
+            if (active) {
+                active.setAttribute('aria-selected', 'true');
+                active.classList.remove('bg-obsidian-800', 'text-slate-200', 'ring-navy-500/25', 'font-medium');
+                active.classList.add('bg-navy-500', 'text-obsidian-950', 'ring-navy-300', 'shadow-sm', 'font-semibold');
+            }
+
+            const labels = {
+                'All': 'All Photos',
+                'Learning': 'Learning & Academics',
+                'Campus': 'Campus & Facilities',
+                'Sports': 'Sports & Outdoor Life',
+                'Achievements': 'Student Achievements',
+                'Arts & Culture': 'Arts & Culture',
+                'Events': 'School Events'
+            };
+            const heading = document.getElementById('gallery-category-title');
+            if (heading) heading.textContent = labels[category] || 'All Photos';
+            renderEvents(category);
+        }
+
+        const eventModal = document.getElementById('event-modal');
+
+        function populateEventModal(index) {
+            const ev = currentFilteredEvents[index];
+            if (!ev) return;
+
+            activeModalIndex = index;
+            const imgEl = document.getElementById('modal-ev-image');
+            imgEl.onerror = function() { this.onerror = null; this.src = ev.fallback; };
+            imgEl.src = ev.image;
+            imgEl.alt = ev.title;
+
+            document.getElementById('modal-ev-category').textContent = ev.category;
+            document.getElementById('modal-ev-date').textContent = ev.date;
+            document.getElementById('modal-ev-title').textContent = ev.title;
+            document.getElementById('modal-ev-venue').textContent = ev.venue;
+            document.getElementById('modal-ev-desc').textContent = ev.summary;
+            document.getElementById('modal-ev-counter').textContent = `${index + 1} of ${currentFilteredEvents.length}`;
+            document.getElementById('modal-ev-highlights').innerHTML = ev.highlights
+                .map(h => `<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-navy-500 text-obsidian-950 flex items-center justify-center shrink-0 mt-0.5 text-[11px] font-bold">&#10003;</span><span>${h}</span></li>`)
+                .join('');
+
+            lucide.createIcons();
+        }
+
+        function openEventModal(index) {
+            populateEventModal(index);
+            eventModal.classList.remove('hidden');
+            eventModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function navigateEventModal(step) {
+            if (!currentFilteredEvents.length) return;
+            const nextIndex = (activeModalIndex + step + currentFilteredEvents.length) % currentFilteredEvents.length;
+            populateEventModal(nextIndex);
+        }
+
+        function closeEventModal() {
+            eventModal.classList.add('hidden');
+            eventModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        eventModal.addEventListener('click', (e) => {
+            if (e.target === eventModal) closeEventModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (eventModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeEventModal();
+            if (e.key === 'ArrowRight') navigateEventModal(1);
+            if (e.key === 'ArrowLeft') navigateEventModal(-1);
+        });
+        // =============================================================
+        // INITIALIZE ALL INTERACTIVE MODULES ON LOAD
+        // =============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            selectPillar('homelike');
+            renderMaximStack();
+            renderAcademicExplorer();
+            selectCampusZone('steam-labs');
+            renderTestimonialCarousel();
+            renderEvents('All');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
